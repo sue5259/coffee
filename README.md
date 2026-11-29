@@ -47,6 +47,6 @@ coffee-trace-exhibit/
 
 ## 참여자용 페이지
 
-- 주소: https://sue5259.github.io/coffee/participate/
+- 주소: https://sue5259.github.io/coffee/participate/ (제목: 커피의 흔적)
 - 실험용 v60을 바탕으로 버전 메뉴 · 인식 범위 조정 · 리소/플로터/JSON 저장 · 기록 불러오기 · 샘플 기록을 뺀 단순한 화면입니다.
 - 결과는 "이미지로 저장"(PNG 2000px)으로 받아 가며, 기록은 참여자 자신의 브라우저에만 보관됩니다 (실험용 사이트의 기록과 섞이지 않습니다).
