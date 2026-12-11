@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커피의 흔적 — 한 잔의 경험이 커피링이 되기까지</title>
+<meta name="claude:search" content="한 잔의 커피를 마시는 경험을 기록해 커피링 모양의 그래픽으로 남기는 인터랙티브 작품의 과정 기록 페이지. 블라인드 테이스팅과 커핑 실험, 나만의 테이스팅 노트, 커피링 효과의 발견, 감각을 형태로 옮기는 규칙, 최종 작품의 영상과 커피링 결과물을 차례로 보여준다. 흰 바탕에 번지는 파스텔 커피링 이미지가 중심인 작품 아카이브이자 프로젝트 포트폴리오.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE  조용한 연구 노트. 숨 쉴 여백, 작은 글, 커피링이 유일한 색
+   IDEA   한 잔의 시간: 마시기 전 → 마시는 동안 → 마신 후 → 흔적 순서로 내려가는 과정 기록
+   PICTURE 유기체가 커피링으로 가라앉는 영상, 그리고 9개의 커피링
+   COLOUR 종이 흰색 바탕, 먹색 글자, 커피 갈색 하나만 강조. 색은 커피링이 맡는다
+   TYPE   Pretendard 한 가족, 네 가지 크기 · LAYOUT 1120px 한 줄기, 사진은 띠처럼 넓게 */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#14110F);--ink:light-dark(#1E1D22,#EEEAE4);--mute:light-dark(#6E6C74,#A39E97);--line:light-dark(#E6E3DE,#2E2925);--soft:light-dark(#F6F4F0,#1D1915);--coffee:light-dark(#8A5636,#D39A6E);--panel:#FFFFFF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(28px,4vw,44px);line-height:1.15}h3{font-size:19px;line-height:1.35}
+p{margin:0 0 1em}.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:640px}.cap{font-size:13.5px;color:var(--mute)}
+img,video{display:block;max-width:100%}.media{background:var(--panel);border-radius:14px;overflow:hidden}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--coffee)}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.phase{display:inline-block;font-size:13.5px;font-weight:600;color:var(--coffee);margin-bottom:14px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:22px;align-items:center;padding:12px max(5vw,18px);max-width:none}
+.top b{font-size:15px;white-space:nowrap}.top nav{display:flex;gap:18px;font-size:14px;color:var(--mute);white-space:nowrap}
+.top nav a{text-decoration:none;padding:6px 0}.top nav a:hover{color:var(--ink)}
+@media(max-width:900px){.top{position:static}}
+</style>
+<header class="top"><div class="wrap"><b>커피의 흔적</b><nav class="scroll">
+<a href="#start">시작</a><a href="#taste">맛 실험</a><a href="#note">테이스팅 노트</a><a href="#code">바이브코딩</a><a href="#ring">커피링의 발견</a><a href="#rule">규칙</a><a href="#work">작품</a></nav></div></header>
+
+<style>
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(44px,7.5vw,96px);line-height:1.02;letter-spacing:-.04em}
+.hero .sub{font-size:clamp(18px,2vw,24px);margin:14px 0 0;color:var(--mute)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.heroart img{width:70%;max-width:392px;height:auto;aspect-ratio:1;margin:0 auto}@media(min-width:761px){.heroart{transform:translateY(-56px)}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.fill{background:var(--ink);color:var(--bg)}.btn:focus-visible{outline:2px solid var(--coffee);outline-offset:3px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.hgrid .heroart{order:-1}}
+</style>
+<section class="band hero"><div class="wrap">
+<h1>커피의 흔적</h1>
+<p class="sub">한 잔의 커피 경험이 커피링이 되기까지</p>
+<div class="hgrid">
+<div>
+<p>커피를 마시는 동안 공간, 맛, 온도, 바디감, 모금을 기록하면 화면 속 유기체가 그 감각에 따라 움직이고, 다 마신 뒤에는 천천히 가라앉아 한 잔만의 커피링으로 남습니다.</p>
+<p class="cap">좋아하는 대상인 커피를 관찰하고 탐색하며 그 안의 특징, 관계, 구조의 변화를 발견하고, 이를 시각적 규칙으로 옮긴 나만의 소프트웨어 도구를 설계했습니다.</p>
+<div class="btns"><a class="btn fill" href="https://sue5259.github.io/coffee/participate/">직접 기록해 보기</a><a class="btn" href="#work">작품 보기</a></div>
+</div>
+<div class="heroart"><img src="a/hero.webp" alt="유기체가 가라앉아 커피링이 되는 움직이는 그림" width="720" height="720"></div>
+</div>
+</div></section>
+
+<style>
+.cloudbox{container-type:inline-size;max-width:784px;width:80%;margin:clamp(28px,4vw,48px) auto 0}
+.cloudsvg{display:block;width:100%;height:auto;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}.cloudsvg .k{fill:var(--ink)}.cloudsvg .g{fill:light-dark(#999999,#8A857F)}.cloudsvg .l{fill:light-dark(#B7B7B7,#6F6A64)}
+@media(max-width:600px){.cloudbox{width:100%}}
+</style>
+<section class="band" id="start" style="background:var(--soft)"><div class="wrap" style="text-align:center">
+<span class="phase">시작하는 질문</span>
+<h2>왜 커피가 좋을까?</h2>
+<p class="lead" style="margin:16px auto 0;max-width:640px">매일 습관처럼 마시는 커피. 그 한 잔에는 맛 이상의 다양한 경험과 감각이 담겨 있습니다.</p>
+<div class="cloudbox"><svg class="cloudsvg" viewBox="0 0 1255 472" role="img" aria-label="커피가 좋은 이유: 섬세함, 멋, 소통, 명상, 감각을 깨우는, 아드레날린, 어울림, 추억, 회상, 핸드드립, 맛의 불규칙성, 하루의 루틴, 여유, 신맛의 자극"><text class="g" x="112.69 172.3" y="116.69" font-size="68.97" font-weight="400">추억</text><text class="g" x="112.05 170.68" y="184.05" font-size="70.15" font-weight="400">회상</text><text class="k" x="236.55" y="177.55" font-size="155.17" font-weight="500">멋</text><text class="g" x="409.58 469.2 528.81 588.43" y="106.58" font-size="68.6" font-weight="400">핸드드립</text><text class="g" x="804.31 858.94" y="70.31" font-size="64.37" font-weight="500">맛의</text><text class="g" x="803.75 859.1 914.44 969.79" y="145.75" font-size="62.5" font-weight="500">불규칙성</text><text class="l" x="1046.76 1082.71 1118.66 1164.48 1200.43" y="197.76" font-size="42.53" font-weight="400">하루의루틴</text><text class="k" x="15.49 85.77 156.05 226.32 296.6" y="270.49" font-size="81.62" font-weight="500">아드레날린</text><text class="k" x="379.87 518.77 657.66" y="261.87" font-size="159.55" font-weight="600">섬세함</text><text class="k" x="804.59 918.51" y="278.59" font-size="135.29" font-weight="500">소통</text><text class="k" x="1046.07 1110.63 1175.2" y="278.07" font-size="73.56" font-weight="400">어울림</text><text class="g" x="242.07 306.63" y="374.07" font-size="73.56" font-weight="400">여유</text><text class="k" x="401.76 521.95" y="423.76" font-size="142.54" font-weight="500">명상</text><text class="k" x="685.55 759.87 834.18 927.94 1002.25 1076.57" y="381.55" font-size="88.51" font-weight="500">감각을깨우는</text><text class="l" x="692.48 732.8 773.12 824.15 864.46" y="453.48" font-size="48.28" font-weight="400">신맛의자극</text></svg></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:clamp(28px,4vw,44px)}.head>div:first-child{display:contents}.head .phase{grid-column:1;grid-row:1}.head h2{grid-column:1;grid-row:2}.head>:last-child{grid-column:2;grid-row:2}.head .lead,.head>:last-child>.lead:first-child{margin-top:0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.strip img{width:100%;height:100%;object-fit:cover;border-radius:12px;aspect-ratio:3/4}
+.strip.wide img{aspect-ratio:4/3}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--mute);width:6.5em;white-space:nowrap}
+.rec h3{margin:0 0 6px}.recs{grid-template-rows:repeat(6,auto);row-gap:0}.recs .rec{display:grid;grid-row:span 6;grid-template-rows:subgrid}
+.rr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}.rr span:first-child{font-weight:600;color:var(--mute)}.rec h3{align-self:end}
+@media(max-width:760px){.recs{grid-template-rows:none}.recs .rec{grid-row:auto;grid-template-rows:none}.recs .rec+.rec{margin-top:28px}}
+.rec .tag{font-size:13px;font-weight:600;color:var(--coffee)}
+.reveal{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}.revealhead{margin-top:clamp(56px,7vw,96px)}.reveal h3{margin-top:-.2em}
+.reveal img{border-radius:12px;width:100%}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;font-size:15px;margin:14px 0 0}.kv dt{color:var(--mute)}.kv dd{margin:0}
+@media(max-width:760px){.two,.head,.reveal{grid-template-columns:1fr}.head>:last-child{grid-column:1;grid-row:3;margin-top:16px}.strip{gap:8px}}
+</style>
+<section class="band" id="taste"><div class="wrap">
+<div class="head"><div><span class="phase">실험 1 · 블라인드 테이스팅</span><h2>맛을 똑같이 느낄 수 있을까?</h2></div>
+<p class="lead">패키지에 적힌 맛 표현을 보지 않고, 장소·시간·온도에 변화를 주며 같은 원두에서 얼마나 다양한 맛이 느껴지는지 탐구했습니다.</p></div>
+<div class="strip"><img src="a/blind-1.jpg" alt="원두 이름을 가린 흰 커피 봉투" loading="lazy"><img src="a/blind-2.jpg" alt="저울 위에서 원두를 가는 그라인더" loading="lazy"><img src="a/blind-3.jpg" alt="저울 위 드리퍼로 커피를 내리는 모습" loading="lazy"></div>
+<div class="two recs" style="margin-top:clamp(28px,4vw,44px)">
+<div class="rec"><span class="tag">HOT · 오후 6:30</span><h3>첫 번째 잔</h3>
+<div class="rr"><span>추출 비율</span><span>1 : 11</span></div><div class="rr"><span>장소</span><span>서울대 기숙사</span></div><div class="rr"><span>향</span><span>시큼, 오일, 견과류 · Aesop 매장에서 날 것 같은 아로마 향</span></div><div class="rr"><span>맛</span><span>달고나 중 베이킹소다 가루가 뭉쳐 있는 부분의 맛 · 신문지를 펼쳤을 때 나는 향 · 바나나 껍질의 떫은맛 · 습도가 높은 숲에 있는 나무 맛 · 오렌지 또는 레몬처럼 산성이 강한 과일 맛</span></div></div>
+<div class="rec"><span class="tag">ICE · 오후 3:21</span><h3>두 번째 잔</h3>
+<div class="rr"><span>추출 비율</span><span>1 : 10</span></div><div class="rr"><span>장소</span><span>서울대 기숙사</span></div><div class="rr"><span>향</span><span>향긋, 달콤 · 옷장 안에서 나는 방향제 향 · 골목길 방앗간을 지나칠 때 나는 향</span></div><div class="rr"><span>맛</span><span>레몬, 자몽과 같은 산도가 강한 과일 맛 · 화이트 와인 식초 맛 · 꿀과 같은 달콤한 맛 · 나무젓가락 맛</span></div></div>
+</div>
+<span class="phase revealhead" style="display:block">과연 원두의 정체는?</span>
+<div class="reveal">
+<img src="a/bean.jpg" alt="Ethiopia라고 적힌 노란 라벨의 원두 봉투" loading="lazy">
+<div>
+<h3>Ethiopia ALO COFFEE Morke Honey</h3>
+<p style="margin-top:10px">패키지에는 복숭아, 시트러스 계열의 밝고 화사한 산미, 청포도와 청사과 같은 청량한 산미, 과일류의 풍부한 단맛이 적혀 있었습니다. 같은 원두라도 뜨겁게 마실 때와 차갑게 마실 때, 그리고 마시는 시간에 따라 떠오르는 표현이 전혀 달랐습니다.</p>
+<dl class="kv"><dt>지역</dt><dd>Sidama, Bura, Morke</dd><dt>생산자</dt><dd>Tamiru Tadesse Tesema</dd><dt>품종</dt><dd>74158</dd><dt>프로세싱</dt><dd>Honey</dd><dt>고도</dt><dd>2,330 ~ 2,480m</dd></dl>
+</div></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<div class="head"><div><span class="phase">실험 2 · 커핑</span><h2>맛을 더 풍부하게 느끼는 방법은?</h2></div>
+<p class="lead">전문 테이스팅 방법인 커핑을 커피리브레에서 체험했습니다. 여러 원두를 나란히 놓고 향과 맛을 비교하고 기록하며, 커피의 맛을 더 풍부하게 느끼는 방법을 배웠습니다.</p></div>
+<div class="strip wide" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.8fr)"><img src="a/cup-1.jpg" alt="커핑 테이블 위 원두 잔들" loading="lazy"><img src="a/cup-2.jpg" alt="나란히 놓인 커핑 컵" loading="lazy"><img src="a/cup-3.jpg" alt="맛 표현을 손으로 적은 종이컵" loading="lazy" style="aspect-ratio:auto"></div>
+</div></section>
+
+<style>
+.chips{display:grid;grid-template-columns:5em repeat(4,minmax(0,1fr));gap:10px 10px;align-items:center;font-size:15px}
+.chips b{font-weight:600}.chip{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:999px;background:var(--soft);text-align:center;padding:4px 10px;line-height:1.25}
+.chip.on{background:var(--ink);color:var(--bg);font-weight:600}
+.notegrid{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px}
+@media(max-width:760px){.notegrid{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chips b{grid-column:1/-1;margin-top:6px}}
+</style>
+<section class="band" id="note"><div class="wrap">
+<div class="head"><div><span class="phase">맛을 감각적으로 표현하기</span><h2>나만의 테이스팅 노트를 만들어 보자</h2></div>
+<p class="lead">이미 정의된 맛을 찾기보다 내 감각대로 기록하면 더 오래 기억할 수 있다는 생각으로, 맛을 공간·날씨·시간대·움직임으로 적는 테이스팅 노트를 떠올렸습니다.</p></div>
+<div class="notegrid">
+<div class="chips" aria-label="나만의 테이스팅 노트 예시">
+<b>공간</b><span class="chip on">열대 우림</span><span class="chip">설원</span><span class="chip">서재</span><span class="chip">옷장</span>
+<b>날씨</b><span class="chip">맑고 쨍함</span><span class="chip on">소나기</span><span class="chip">안개 많음</span><span class="chip">눈보라</span>
+<b>시간대</b><span class="chip">나른한 오후</span><span class="chip">동트기 전 새벽</span><span class="chip">캄캄한 한밤중</span><span class="chip on">노을이 질 때</span>
+<b>움직임</b><span class="chip">잔잔한</span><span class="chip">둥둥 떠다니는</span><span class="chip">번개처럼 짜릿한</span><span class="chip on">맥박처럼 뛰는</span>
+</div>
+</div>
+</div></section>
+
+<style>
+.dark{background:#0E0C0B;color:#EEEAE4}.dark .lead,.dark .cap{color:#A39E97}.dark .phase{color:#D39A6E}
+.refs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}.refs figure{margin:0}.refs img{border-radius:12px;width:100%;height:auto}
+.refs a{font-size:14px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 16px}.subh h3{font-size:19px}.first{margin:0}.first img{width:100%;height:auto;border-radius:12px}
+.turn{font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.3;letter-spacing:-.02em;margin:clamp(48px,7vw,96px) 0 0;max-width:820px}
+</style>
+<section class="band dark" id="code"><div class="wrap">
+<div class="head"><div><span class="phase">바이브코딩</span><h2>커피의 맛을 바이브코딩으로 어떻게 표현할 수 있을까?</h2></div>
+<p class="lead">맛을 시각적으로 보여주는 두 가지 사례를 참고해 첫 결과물을 만들었습니다. 하지만 맛을 보여주는 데에만 집중하다 보니, 커피를 마시는 경험은 담기지 않아 아쉬움이 남았습니다.</p></div>
+<div class="subh"><h3>참고한 사례</h3><span class="cap">맛을 시각적으로 보여주는 기존 서비스</span></div>
+<div class="refs">
+<figure><img src="a/ref-wheel.jpg" alt="커피 맛을 원형으로 분류한 플레이버 휠 화면" loading="lazy"><figcaption class="cap" style="margin-top:8px">01. Coffee Taster’s Flavor Wheel · <a href="https://notbadcoffee.com/flavor-wheel-en/">notbadcoffee.com</a></figcaption></figure>
+<figure><img src="a/ref-brew.jpg" alt="추출 조건을 슬라이더로 조절하는 브루 시뮬레이터 화면" loading="lazy"><figcaption class="cap" style="margin-top:8px">02. Brew Simulator · <a href="https://www.kickercoffee.com/tools/coffee-lab">kickercoffee.com</a></figcaption></figure>
+</div>
+<p class="turn">그러다 우연히, 마시고 난 커피잔에 남은 자국을 보게 되었습니다.</p>
+</div></section>
+
+<style>
+.effect{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--coffee);color:var(--coffee);font-size:14px;font-weight:600;display:grid;place-items:center}
+.ceff{margin:0;--evap:light-dark(#4E86B8,#8FC0EA);--flow:light-dark(#8A5636,#D39A6E)}
+.crs{display:block;width:100%;height:auto;overflow:visible}
+.crs .sub{fill:light-dark(#F3EFE9,#221C17)}.crs .subl{stroke:light-dark(#CFC7BC,#4A4139);stroke-width:1.2}.crs .dome{stroke:#8A5636;stroke-width:1.6}
+.crs .pt{fill:light-dark(#6B3F25,#E2BE9A);opacity:.6}.crs .pk{fill:light-dark(#4A2814,#F0D2B4)}.crs .dome{stroke:light-dark(#8A5636,#D39A6E)}
+.crs .lb text{font-size:13.5px;fill:var(--mute)}.crs .lb .in{fill:light-dark(#6B3F25,#E7C9AE);font-size:12.5px}.crs .ld{fill:none;stroke:var(--mute);stroke-width:1}
+.crs .flow path{stroke-dasharray:5 6;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}
+.ceff .top{display:flex;align-items:center;gap:18px;margin-top:10px}.ceff .top img{width:min(46%,220px);height:auto;flex:none}.ceff .top b{color:var(--ink)}
+:root[data-theme=dark] .ceff .top img{filter:brightness(2.1) saturate(.85)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ceff .top img{filter:brightness(2.1) saturate(.85)}}
+
+@media(max-width:760px){.effect{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ring"><div class="wrap">
+<div class="head"><div><span class="phase">우연한 발견</span><h2>커피링 효과</h2></div>
+<p class="lead">액체 방울은 가장자리가 가장 얇아서 가장 먼저 마릅니다. 줄어든 물을 채우려고 안쪽의 액체가 바깥으로 흐르고, 그 흐름에 실려 간 입자가 테두리에 쌓여 진한 링이 됩니다.</p></div>
+<div class="effect">
+<figure class="ceff">
+<svg class="crs" viewBox="0 0 640 300" role="img" aria-label="커피 방울 단면: 가장자리에서 더 빨리 증발하고, 안쪽 액체가 바깥으로 흐르며 입자를 테두리로 옮겨 쌓는다">
+<defs>
+<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99366" stop-opacity=".30"/><stop offset="1" stop-color="#8A5636" stop-opacity=".42"/></linearGradient>
+<marker id="fl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="var(--flow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="20" y="212" width="600" height="26" class="sub"/>
+<line x1="20" y1="212" x2="620" y2="212" class="subl"/>
+<path d="M90 212C170 88 470 88 550 212Z" fill="url(#liq)"/>
+<path d="M90 212C170 88 470 88 550 212" fill="none" class="dome"/>
+<path d="M112.0 178.7L114.8 174.3L114.8 169.9L112.0 165.5L109.2 161.0L109.2 156.6L112.0 152.2L114.8 147.7L114.8 143.3L112.0 138.9L109.2 134.4L109.2 130.0L112.0 125.6" fill="none" stroke="var(--evap)" stroke-width="2.42" stroke-linecap="round" opacity="0.89"/><path d="M107.5 130.5798802161714L112 124.5798802161714L116.5 130.5798802161714" fill="none" stroke="var(--evap)" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" opacity="0.89"/><path d="M150.0 151.2L152.8 147.7L152.8 144.2L150.0 140.6L147.2 137.1L147.2 133.6L150.0 130.0L152.8 126.5L152.8 123.0L150.0 119.4L147.2 115.9L147.2 112.4L150.0 108.9" fill="none" stroke="var(--evap)" stroke-width="2.14" stroke-linecap="round" opacity="0.72"/><path d="M145.5 113.85059042910027L150 107.85059042910027L154.5 113.85059042910027" fill="none" stroke="var(--evap)" stroke-width="2.14" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/><path d="M200.0 129.8L202.8 127.3L202.8 124.7L200.0 122.2L197.2 119.7L197.2 117.2L200.0 114.7L202.8 112.1L202.8 109.6L200.0 107.1L197.2 104.6L197.2 102.1L200.0 99.5" fill="none" stroke="var(--evap)" stroke-width="1.82" stroke-linecap="round" opacity="0.53"/><path d="M195.5 104.53148497319225L200 98.53148497319225L204.5 104.53148497319225" fill="none" stroke="var(--evap)" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" opacity="0.53"/><path d="M262.0 115.9L264.8 114.3L264.8 112.7L262.0 111.1L259.2 109.6L259.2 108.0L262.0 106.4L264.8 104.8L264.8 103.2L262.0 101.6L259.2 100.0L259.2 98.4L262.0 96.8" fill="none" stroke="var(--evap)" stroke-width="1.53" stroke-linecap="round" opacity="0.36"/><path d="M257.5 101.84013513379489L262 95.84013513379489L266.5 101.84013513379489" fill="none" stroke="var(--evap)" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" opacity="0.36"/><path d="M320.0 112.0L322.8 110.8L322.8 109.7L320.0 108.5L317.2 107.3L317.2 106.2L320.0 105.0L322.8 103.8L322.8 102.7L320.0 101.5L317.2 100.3L317.2 99.2L320.0 98.0" fill="none" stroke="var(--evap)" stroke-width="1.40" stroke-linecap="round" opacity="0.28"/><path d="M315.5 103.00058416718487L320 97.00058416718487L324.5 103.00058416718487" fill="none" stroke="var(--evap)" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/><path d="M378.0 115.9L380.8 114.3L380.8 112.7L378.0 111.1L375.2 109.6L375.2 108.0L378.0 106.4L380.8 104.8L380.8 103.2L378.0 101.6L375.2 100.0L375.2 98.4L378.0 96.8" fill="none" stroke="var(--evap)" stroke-width="1.53" stroke-linecap="round" opacity="0.36"/><path d="M373.5 101.84013513379492L378 95.84013513379492L382.5 101.84013513379492" fill="none" stroke="var(--evap)" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" opacity="0.36"/><path d="M440.0 129.8L442.8 127.3L442.8 124.7L440.0 122.2L437.2 119.7L437.2 117.2L440.0 114.7L442.8 112.1L442.8 109.6L440.0 107.1L437.2 104.6L437.2 102.1L440.0 99.5" fill="none" stroke="var(--evap)" stroke-width="1.82" stroke-linecap="round" opacity="0.53"/><path d="M435.5 104.53148497319225L440 98.53148497319225L444.5 104.53148497319225" fill="none" stroke="var(--evap)" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round" opacity="0.53"/><path d="M490.0 151.2L492.8 147.7L492.8 144.2L490.0 140.6L487.2 137.1L487.2 133.6L490.0 130.0L492.8 126.5L492.8 123.0L490.0 119.4L487.2 115.9L487.2 112.4L490.0 108.9" fill="none" stroke="var(--evap)" stroke-width="2.14" stroke-linecap="round" opacity="0.72"/><path d="M485.5 113.85059042910024L490 107.85059042910024L494.5 113.85059042910024" fill="none" stroke="var(--evap)" stroke-width="2.14" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/><path d="M528.0 178.7L530.8 174.3L530.8 169.9L528.0 165.5L525.2 161.0L525.2 156.6L528.0 152.2L530.8 147.7L530.8 143.3L528.0 138.9L525.2 134.4L525.2 130.0L528.0 125.6" fill="none" stroke="var(--evap)" stroke-width="2.42" stroke-linecap="round" opacity="0.89"/><path d="M523.5 130.57988021617143L528 124.57988021617143L532.5 130.57988021617143" fill="none" stroke="var(--evap)" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round" opacity="0.89"/>
+<g class="flow" fill="none" stroke="var(--flow)" stroke-width="1.6" stroke-linecap="round" marker-end="url(#fl)">
+<path d="M300 200C250 200 170 203 116 207"/><path d="M340 200C390 200 470 203 524 207"/>
+<path d="M290 168C240 172 175 186 130 201"/><path d="M350 168C400 172 465 186 510 201"/>
+</g>
+<circle cx="154.3" cy="175.4" r="2.2" class="pt"/><circle cx="352.9" cy="137.4" r="1.8" class="pt"/><circle cx="311.6" cy="141.4" r="2.1" class="pt"/><circle cx="165.5" cy="178.2" r="1.9" class="pt"/><circle cx="292.3" cy="174.5" r="2.1" class="pt"/><circle cx="502.5" cy="184.4" r="2.0" class="pt"/><circle cx="398.5" cy="156.7" r="1.4" class="pt"/><circle cx="509.4" cy="188.1" r="1.7" class="pt"/><circle cx="476.7" cy="187.5" r="1.9" class="pt"/><circle cx="429.3" cy="145.4" r="2.1" class="pt"/><circle cx="269.7" cy="138.7" r="2.1" class="pt"/><circle cx="492.6" cy="177.2" r="2.0" class="pt"/><circle cx="239.3" cy="188.1" r="2.1" class="pt"/><circle cx="207.5" cy="195.5" r="2.1" class="pt"/><circle cx="393.1" cy="193.3" r="1.8" class="pt"/><circle cx="423.5" cy="198.2" r="1.5" class="pt"/><circle cx="459.9" cy="174.4" r="1.9" class="pt"/><circle cx="178.5" cy="190.5" r="1.7" class="pt"/><circle cx="468.5" cy="170.9" r="2.0" class="pt"/><circle cx="279.9" cy="176.9" r="1.6" class="pt"/><circle cx="192.1" cy="191.7" r="2.2" class="pt"/><circle cx="346.8" cy="200.0" r="1.6" class="pt"/><circle cx="460.4" cy="162.9" r="2.4" class="pt"/><circle cx="369.5" cy="176.8" r="2.4" class="pt"/><circle cx="434.8" cy="193.2" r="1.5" class="pt"/><circle cx="267.7" cy="138.4" r="1.6" class="pt"/><circle cx="205.5" cy="197.4" r="1.5" class="pt"/><circle cx="238.7" cy="170.9" r="2.2" class="pt"/><circle cx="506.1" cy="197.9" r="1.6" class="pt"/><circle cx="338.0" cy="183.5" r="1.5" class="pt"/><circle cx="392.0" cy="161.2" r="2.0" class="pt"/><circle cx="387.8" cy="182.3" r="1.9" class="pt"/><circle cx="341.9" cy="144.7" r="1.9" class="pt"/><circle cx="170.2" cy="181.1" r="1.9" class="pt"/><circle cx="429.6" cy="168.2" r="1.4" class="pt"/><circle cx="331.1" cy="144.9" r="2.1" class="pt"/><circle cx="275.5" cy="159.7" r="2.3" class="pt"/><circle cx="277.2" cy="157.2" r="1.7" class="pt"/><circle cx="312.3" cy="136.2" r="1.9" class="pt"/><circle cx="488.6" cy="189.1" r="2.1" class="pt"/><circle cx="498.9" cy="200.9" r="2.1" class="pt"/><circle cx="445.3" cy="195.7" r="1.7" class="pt"/><circle cx="312.8" cy="155.4" r="1.7" class="pt"/><circle cx="348.6" cy="154.1" r="2.0" class="pt"/><circle cx="353.0" cy="138.2" r="1.8" class="pt"/><circle cx="275.9" cy="184.1" r="1.5" class="pt"/><circle cx="187.6" cy="179.2" r="1.8" class="pt"/><circle cx="386.1" cy="158.0" r="1.6" class="pt"/><circle cx="492.7" cy="178.6" r="1.5" class="pt"/><circle cx="232.0" cy="161.3" r="1.6" class="pt"/><circle cx="334.5" cy="201.2" r="1.5" class="pt"/><circle cx="286.1" cy="180.9" r="2.3" class="pt"/><circle cx="519.9" cy="191.1" r="1.9" class="pt"/><circle cx="472.5" cy="161.8" r="2.0" class="pt"/><circle cx="189.6" cy="193.1" r="2.3" class="pt"/><circle cx="335.3" cy="130.0" r="1.5" class="pt"/><circle cx="286.3" cy="194.4" r="1.6" class="pt"/><circle cx="387.7" cy="163.4" r="1.7" class="pt"/><circle cx="401.6" cy="158.2" r="1.8" class="pt"/><circle cx="426.1" cy="174.0" r="2.2" class="pt"/><circle cx="326.5" cy="141.4" r="1.8" class="pt"/><circle cx="469.1" cy="185.0" r="2.4" class="pt"/><circle cx="120.5" cy="194.3" r="2.2" class="pt"/><circle cx="394.5" cy="175.1" r="2.1" class="pt"/><circle cx="470.6" cy="191.0" r="1.9" class="pt"/><circle cx="345.0" cy="180.6" r="1.7" class="pt"/><circle cx="387.8" cy="178.4" r="2.2" class="pt"/><circle cx="312.1" cy="131.1" r="1.9" class="pt"/><circle cx="463.1" cy="187.7" r="2.0" class="pt"/><circle cx="276.4" cy="157.9" r="2.1" class="pt"/><circle cx="105.5" cy="207.7" r="2.7" class="pk"/><circle cx="101.8" cy="209.8" r="1.9" class="pk"/><circle cx="97.1" cy="207.5" r="2.1" class="pk"/><circle cx="95.3" cy="205.0" r="2.0" class="pk"/><circle cx="100.0" cy="206.5" r="2.5" class="pk"/><circle cx="95.9" cy="204.0" r="2.2" class="pk"/><circle cx="102.6" cy="207.9" r="2.1" class="pk"/><circle cx="95.8" cy="208.8" r="2.3" class="pk"/><circle cx="97.8" cy="206.1" r="2.7" class="pk"/><circle cx="95.9" cy="209.4" r="2.4" class="pk"/><circle cx="95.9" cy="208.9" r="2.2" class="pk"/><circle cx="99.4" cy="205.9" r="2.3" class="pk"/><circle cx="95.5" cy="205.0" r="2.2" class="pk"/><circle cx="96.3" cy="206.0" r="2.5" class="pk"/><circle cx="95.3" cy="207.7" r="2.2" class="pk"/><circle cx="95.8" cy="209.0" r="1.9" class="pk"/><circle cx="96.2" cy="203.8" r="2.8" class="pk"/><circle cx="99.5" cy="208.8" r="2.0" class="pk"/><circle cx="102.1" cy="208.1" r="2.6" class="pk"/><circle cx="100.3" cy="205.4" r="2.3" class="pk"/><circle cx="99.4" cy="205.4" r="2.7" class="pk"/><circle cx="99.5" cy="207.0" r="2.0" class="pk"/><circle cx="95.2" cy="202.7" r="2.7" class="pk"/><circle cx="95.6" cy="205.1" r="2.1" class="pk"/><circle cx="96.4" cy="209.4" r="2.6" class="pk"/><circle cx="106.4" cy="209.0" r="2.2" class="pk"/><circle cx="544.2" cy="203.8" r="2.5" class="pk"/><circle cx="542.8" cy="208.9" r="2.7" class="pk"/><circle cx="536.1" cy="207.8" r="2.6" class="pk"/><circle cx="543.8" cy="204.7" r="2.3" class="pk"/><circle cx="534.0" cy="209.9" r="2.8" class="pk"/><circle cx="544.5" cy="204.8" r="2.7" class="pk"/><circle cx="531.6" cy="210.4" r="2.2" class="pk"/><circle cx="538.1" cy="208.2" r="2.2" class="pk"/><circle cx="541.1" cy="209.7" r="2.7" class="pk"/><circle cx="539.8" cy="204.9" r="2.1" class="pk"/><circle cx="535.8" cy="210.5" r="2.2" class="pk"/><circle cx="537.2" cy="207.6" r="2.6" class="pk"/><circle cx="543.4" cy="207.4" r="2.4" class="pk"/><circle cx="543.2" cy="204.2" r="2.2" class="pk"/><circle cx="537.2" cy="209.5" r="2.5" class="pk"/><circle cx="538.4" cy="209.2" r="2.1" class="pk"/><circle cx="544.4" cy="204.5" r="2.4" class="pk"/><circle cx="541.2" cy="205.9" r="2.1" class="pk"/><circle cx="540.9" cy="209.7" r="2.0" class="pk"/><circle cx="526.6" cy="209.4" r="2.1" class="pk"/><circle cx="536.1" cy="207.3" r="2.8" class="pk"/><circle cx="535.7" cy="210.2" r="2.6" class="pk"/><circle cx="536.3" cy="208.7" r="2.4" class="pk"/><circle cx="544.4" cy="209.9" r="2.8" class="pk"/><circle cx="541.3" cy="207.7" r="2.3" class="pk"/><circle cx="543.0" cy="206.1" r="2.0" class="pk"/>
+<g class="lb">
+<path d="M150 96L150 70L196 70" class="ld"/><text x="202" y="74">가장자리에서 더 빨리 증발</text>
+<path d="M98 214L98 258L132 258" class="ld"/><text x="138" y="262">고정된 가장자리에 입자가 쌓임</text>
+<path d="M468 203L468 284L438 284" class="ld"/><text x="432" y="288" text-anchor="end">안쪽 액체가 바깥으로 흐름</text>
+</g>
+</svg>
+<div class="top"><img src="a/ring-effect.png" alt="위에서 본 커피링: 테두리만 진하게 남은 갈색 자국" width="480" height="480" loading="lazy"><p class="cap"><b>위에서 보면</b><br>안쪽은 옅고, 입자가 몰린 테두리만 진하게 남아 링이 됩니다.</p></div>
+</figure>
+<ol class="steps">
+<li>가장자리의 물이 먼저 증발합니다.</li>
+<li>중심의 물이 바깥쪽으로 이동합니다.</li>
+<li>색소 입자가 함께 이동합니다.</li>
+<li>외곽에 입자가 쌓여 진한 링이 생깁니다. 표면장력이 작은 쪽에서 큰 쪽으로 흐르는 마랑고니 효과가 안쪽으로 되돌리기도 합니다.</li>
+</ol>
+</div>
+<p class="turn" style="margin-left:auto;margin-right:auto;text-align:center">한 잔의 커피는 시간이 지난 뒤<br>어떤 형태의 기억으로 남을까?</p>
+</div></section>
+
+<style>
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.stage img{width:100%;aspect-ratio:1}
+.stage h3{margin:14px 0 4px}.stage .k{font-size:14px;font-weight:600;color:var(--coffee)}.stage p{font-size:15px;color:var(--mute);margin:6px 0 0}
+@media(max-width:760px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<div class="head"><div><span class="phase">구조</span><h2>한 잔의 커피 경험이 흔적이 되는 과정</h2></div>
+<p class="lead">마시기 전의 조건, 마시는 동안의 감각, 마신 뒤의 여운을 차례로 쌓아 마지막에 하나의 커피링으로 가라앉힙니다.</p></div>
+<div class="stages">
+<div class="stage"><img src="a/stage-faint.webp" alt="옅은 유기체" loading="lazy"><span class="k">마시기 전</span><h3>옅은 유기체</h3><p>공간의 개방감과 주변 밀도가 유기체 움직임의 초기 조건을 정합니다.</p></div>
+<div class="stage"><img src="a/stage-moving.webp" alt="움직이는 유기체" loading="lazy"><span class="k">마시는 동안</span><h3>움직이는 유기체</h3><p>맛, 온도, 바디감, 모금 횟수를 기록하는 대로 유기체가 변합니다.</p></div>
+<div class="stage"><img src="a/stage-settling.webp" alt="가라앉는 중인 형태" loading="lazy"><span class="k">마신 후</span><h3>침전 중인 형태</h3><p>마시는 동안의 경험이 천천히 가라앉기 시작합니다.</p></div>
+<div class="stage"><img src="a/stage-ring.webp" alt="완성된 커피링" loading="lazy"><span class="k">흔적</span><h3>커피링</h3><p>한 잔의 경험이 하나의 흔적으로 남습니다.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="rule"><div class="wrap">
+<div class="head"><div><span class="phase">감각을 형태로 옮기는 규칙</span><h2>기록한 값마다 커피링의 한 부분이 바뀝니다</h2></div>
+<p class="lead">규칙은 실제 커피링이 생기는 원리에서 가져왔습니다. 증발 속도와 입자 농도가 달라지면 번지는 범위와 테두리의 두께가 달라집니다.</p></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>기록하는 값</th><th>변화하는 요소</th><th>시각적 결과</th></tr></thead>
+<tbody>
+<tr><td><b>맛</b></td><td>색상</td><td>선택한 맛에 따라 커피링의 색 조합이 달라집니다.</td></tr>
+<tr><td><b>온도</b></td><td>색의 확산 범위</td><td>뜨거울수록 넓게 번지고, 차가울수록 안쪽에 응집됩니다. 온도에 따른 증발 속도와 내부 흐름의 차이가 색소의 확산 범위와 침전 분포를 바꿉니다.</td></tr>
+<tr><td><b>바디감</b></td><td>색소의 농도와 침전층</td><td>가벼울수록 옅고 얇게, 묵직할수록 진하고 두껍게 남습니다. 입자 농도가 높아지면 커피링 외곽의 침전층 폭이 넓어질 수 있습니다.</td></tr>
+<tr><td><b>모금 횟수</b></td><td>전체 크기</td><td>마신 횟수에 따라 최종 커피링의 지름이 달라집니다.</td></tr>
+<tr><td><b>공간</b></td><td>유기체의 초기 움직임</td><td>마시기 전 공간의 개방감과 주변 밀도가 유기체가 움직이기 시작하는 조건이 됩니다.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px) clamp(8px,2vw,24px)}
+.rings figure{margin:0;text-align:center}.rings img{width:100%;aspect-ratio:1;object-fit:contain}
+.rings figcaption{font-size:13.5px;color:var(--mute);margin-top:-4px}.rings b{color:var(--ink);font-weight:600}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.vids video{width:100%;aspect-ratio:1;border-radius:12px;background:#EEEBE5}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards img{border:1px solid var(--line);border-radius:12px;background:#fff}
+.blockh{margin:clamp(56px,7vw,96px) 0 clamp(18px,2.5vw,28px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+.ringpanel{padding:clamp(0px,2vw,24px) 0}
+@media(max-width:600px){.vids{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="work" style="background:var(--soft)"><div class="wrap">
+<div class="head"><div><span class="phase">작품</span><h2>커피의 흔적</h2></div>
+<div><p class="lead">휴대폰이나 컴퓨터로 접속해 커피 한 잔을 마시는 동안 기록하고, 다 마신 후 자신만의 커피링을 이미지로 다운받을 수 있는 프로그램입니다.</p>
+<div class="btns"><a class="btn fill" href="https://sue5259.github.io/coffee/participate/">한 잔 기록하기</a><a class="btn" href="https://sue5259.github.io/coffee/">실험 버전 보기</a></div></div></div>
+
+<div class="blockh"><h3>경험 과정</h3><span class="cap">기록 하나당 20초 · 시계, 잔, 온도계, 맛이 기록을 따라 함께 움직입니다</span></div>
+<div class="vids">
+<video src="a/preview-no11.mp4" poster="a/poster-no11.jpg" autoplay muted loop playsinline aria-label="No. 11 과일과 허브, 차가운 커피 기록 영상"></video>
+<video src="a/preview-no18.mp4" poster="a/poster-no18.jpg" autoplay muted loop playsinline aria-label="No. 18 발효와 초콜릿, 차가운 커피 기록 영상"></video>
+<video src="a/preview-no20.mp4" poster="a/poster-no20.jpg" autoplay muted loop playsinline aria-label="No. 20 꽃과 견과, 미지근한 커피 기록 영상"></video>
+</div>
+
+<div class="blockh"><h3>한 잔의 기록 카드</h3><span class="cap">다 마시면 맛, 마신 시간, 모금, 온도와 함께 커피링을 저장합니다</span></div>
+<div class="cards"><img src="a/card-11.jpg" alt="No. 11 과일과 허브 커피링 기록 카드" loading="lazy"><img src="a/card-18.jpg" alt="No. 18 발효와 초콜릿 커피링 기록 카드" loading="lazy"></div>
+
+<div class="blockh"><h3>아홉 잔의 흔적</h3><span class="cap">같은 규칙, 다른 경험</span></div>
+<div class="ringpanel"><div class="rings" id="rings"></div></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px max(5vw,18px) 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span>커피의 흔적 · 디자인스튜디오82</span><span><a href="https://sue5259.github.io/coffee/participate/">참여 페이지</a> · <a href="https://sue5259.github.io/coffee/">실험 버전</a></span></div></footer>
+
+<script>
+{
+const R=[
+ ['2','캐러멜','뜨거움'],['4','허브 · 초콜릿','미지근함'],['6','과일 · 견과','뜨거움'],
+ ['7','발효','따뜻함'],['11','과일 · 허브','차가움'],['12','허브 · 견과','차가움'],
+ ['16','발효 · 캐러멜','뜨거움'],['18','발효 · 초콜릿','차가움'],['20','꽃 · 견과','미지근함']];
+document.getElementById('rings').innerHTML=R.map(([n,f,t])=>`<figure><img src="a/ring-${n}.png" alt="No. ${n} ${f} 커피링" loading="lazy"><figcaption><b>No. ${n}</b> ${f} · ${t}</figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>
